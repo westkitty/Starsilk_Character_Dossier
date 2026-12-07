@@ -59,16 +59,17 @@ def test_small_link_targets_and_focus_ring(page: Page, local_server):
     assert style["kind"] != "none" and style["width"] >= 2.9
 
 
-def test_archive_progressive_disclosure_keeps_all_eleven_routes(page: Page, local_server):
+def test_archive_progressive_disclosure_keeps_all_twelve_routes(page: Page, local_server):
     page.goto(f"{local_server}/index.html")
     junction = page.locator(".archive-junction")
     cards = junction.locator("a.archive-lens")
-    expect(cards).to_have_count(11)
+    expect(cards).to_have_count(12)
     assert junction.locator("a.archive-lens:visible").count() == 3
     summary = junction.locator(".archive-lenses-more summary")
     summary.click()
-    assert junction.locator("a.archive-lens:visible").count() == 11
+    assert junction.locator("a.archive-lens:visible").count() == 12
     expect(junction.locator("a.archive-lens[href='worldsvault/']")).to_be_visible()
+    expect(junction.locator("a.archive-lens[href='concordance/']")).to_be_visible()
 
 
 def test_record_explorer_empty_error_and_retry_states(page: Page, local_server):

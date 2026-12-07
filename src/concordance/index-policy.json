@@ -1,0 +1,92 @@
+{
+  "schema": "starsilk-concordance-policy/1",
+  "authority_note": "Index configuration only. This file selects which existing authored structures the Living Concordance projects and how it matches text. It contains no lore, creates no canon, no aliases, no relationships, and no identities beyond publication locators.",
+  "corpus": {
+    "scope": "Every authored top-level record body listed in src/content/sections.json, read from src/content/sections/<id>.body.html.",
+    "excluded": [
+      {
+        "path": "src/content/musical/index.html",
+        "reason": "Declared workshop notebook; its own AUTHORITY.md states it is not a second canon database."
+      }
+    ]
+  },
+  "headword_sources": {
+    "character": {
+      "rule": "Top-level records whose authored sections.json classes include character-page.",
+      "section_class": "character-page",
+      "label_rule": "Authored section heading text; plus the authored nav.json label for the same stable ID with its folio prefix removed, when that differs."
+    },
+    "list_entries": [
+      {
+        "kind": "place",
+        "stable_id": "cosmic-architecture",
+        "heading": "Stations, fortresses & outposts",
+        "rule": "Bold lead-in label of each list item directly under this authored heading."
+      },
+      {
+        "kind": "institution",
+        "stable_id": "artifacts-factions",
+        "heading": "Institutions & factions",
+        "rule": "Bold lead-in label of each list item directly under this authored heading."
+      }
+    ],
+    "worldsvault_topology": {
+      "source": "src/worldsvault/topology.json",
+      "rule": "Each authored topology node; its kind is projected from its authored node_class through node_class_kinds. The original node_class is always retained.",
+      "node_class_kinds": {
+        "containment-boundary": "place",
+        "gas-giant": "place",
+        "homeworld": "place",
+        "nebula": "place",
+        "orbital-station": "place",
+        "parallel-reality": "place",
+        "regional-domain": "place",
+        "deployment-doctrine": "system",
+        "repository": "system",
+        "template-set": "system",
+        "travel-infrastructure": "system"
+      }
+    },
+    "event": {
+      "source": "src/chronology/events.json",
+      "rule": "Each Phase 9 chronology event label."
+    },
+    "slash_alternatives": "An authored label written as 'A / B' is matched as each of its authored parts; no other splitting, shortening, surname extraction or alias inference is performed."
+  },
+  "matching": {
+    "case_sensitive": true,
+    "whole_word": true,
+    "overlap_rule": "Longest form wins at any text position; shorter overlapping forms are not double-counted.",
+    "ambiguity_rules": [
+      "A form borne by headword sources with different index kinds is reported as divergent classification and is never resolved to one bearer.",
+      "A form that is also the leading word sequence of another headword's form is reported as an ambiguous occurrence when the longer form is not present at that position."
+    ]
+  },
+  "uncertainty_language": {
+    "rule": "Passages are flagged when they contain one of these exact authored words (case-insensitive, whole word). The flag reports source language only; it never decides what is uncertain.",
+    "terms": [
+      "unknown",
+      "unconfirmed",
+      "unverified",
+      "uncertain",
+      "unresolved",
+      "unspecified",
+      "disputed",
+      "contested",
+      "contradicts",
+      "contradiction",
+      "rumor",
+      "rumour",
+      "alleged",
+      "allegedly",
+      "provisional",
+      "speculative",
+      "apocryphal",
+      "ambiguous"
+    ]
+  },
+  "co_occurrence": {
+    "rule": "Two headwords co-occur when both are matched in the same passage. Co-occurrence is reading evidence only and is never published as a relationship.",
+    "display_default": "hidden"
+  }
+}
