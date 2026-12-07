@@ -94,6 +94,12 @@ The authored standalone HTML is `src/content/musical/index.html`; `build/generat
 
 `/palimpsest/` is the generated newcomer first-contact experience. It teaches a bounded set of established Starsilk rules through interaction while citing the existing stable source records; its visitor choices are session-local presentation state and never canon authority.
 
+## Living Concordance
+
+`/concordance/` is a generated, passage-anchored literary research surface: headword and term search with keyword-in-context excerpts, exact quotation verification, cross-record concordance entries, character- and event-centered reading paths, a relationship explorer, side-by-side passage comparison, an uncertain/disputed register, and browser-local reading collections exportable as Markdown or JSON with source links and fingerprints.
+
+Every passage is a fingerprinted projection of authored HTML (`<stable-id>--<hash>` anchors). Headwords are authored labels only; shared labels stay separate and unresolved. Relationships are only authored edges or observed cross-references — co-occurrence is shown as reading evidence, never as a relationship — and contradictions are displayed, not resolved. Generator: `build/concordance_publication.py`; configuration: `src/concordance/index-policy.json`; boundary: [concordance authority](src/concordance/AUTHORITY.md).
+
 ## Deep systems integration
 
 The public `/records/` explorer also acts as the Compendium's evidence-aware integration layer. It exposes explicit contradiction/tension records, authored semantic and causal edges, canon-delta history, claim-level evidence traces, visual-generation packets, conservative Drakken morphology comparison, and browser-local research trails. Ctrl/Cmd+K opens a shared command palette, and a session-scoped temporal lens can constrain explicitly tagged evidence without hiding unknown temporal state.

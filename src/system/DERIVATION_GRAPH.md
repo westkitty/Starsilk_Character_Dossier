@@ -16,7 +16,7 @@ Major authority/evidence groups, every Python generator in tools/build.sh, gener
 | `canon` | authoritative | source | `src/canon/AUTHORITY.md`<br>`src/canon/invariants.json` | canon |
 | `media` | evidence | source | `docs/asset-manifest.json` | media |
 | `schemas` | authoritative | source | `src/schema/*.schema.json` | schemas |
-| `subsystems` | authoritative | source | `src/machine/AUTHORITY.md`<br>`src/relationships/AUTHORITY.md`<br>`src/discovery/AUTHORITY.md`<br>`src/tours/**`<br>`src/films/**`<br>`src/chronology/**`<br>`src/worldsvault/**`<br>`src/museum/AUTHORITY.md`<br>`src/offline/**`<br>`src/agents/**`<br>`src/records/**`<br>`src/palimpsest/**` | subsystems |
+| `subsystems` | authoritative | source | `src/machine/AUTHORITY.md`<br>`src/relationships/AUTHORITY.md`<br>`src/discovery/AUTHORITY.md`<br>`src/tours/**`<br>`src/films/**`<br>`src/chronology/**`<br>`src/worldsvault/**`<br>`src/museum/AUTHORITY.md`<br>`src/offline/**`<br>`src/agents/**`<br>`src/records/**`<br>`src/palimpsest/**`<br>`src/concordance/**` | subsystems |
 | `topology` | authoritative | source | `src/system/AUTHORITY.md`<br>`src/system/derivation-map.json`<br>`src/system/operational-state-policy.json`<br>`src/system/OPERATIONAL_STATE_FRESHNESS.md`<br>`src/system/operational-state-invariants.json` | topology |
 | `media_originals` | authoritative | external | `media/source/` | media_originals |
 | `media_gen` | authoritative | generator | `build/media_pipeline.py` | media_gen |
@@ -30,6 +30,7 @@ Major authority/evidence groups, every Python generator in tools/build.sh, gener
 | `chronology_gen` | authoritative | generator | `build/chronology_publication.py` | chronology_gen |
 | `worldsvault_gen` | authoritative | generator | `build/worldsvault_publication.py` | worldsvault_gen |
 | `records_gen` | authoritative | generator | `build/record_explorer.py` | records_gen |
+| `concordance_gen` | authoritative | generator | `build/concordance_publication.py` | concordance_gen |
 | `entities_gen` | authoritative | generator | `build/entity_publication.py` | entities_gen |
 | `museum_gen` | authoritative | generator | `build/museum_publication.py` | museum_gen |
 | `offline_gen` | authoritative | generator | `build/offline_publication.py` | offline_gen |
@@ -49,6 +50,7 @@ Major authority/evidence groups, every Python generator in tools/build.sh, gener
 | `chronology_out` | generated | output | `docs/chronology/**` | chronology_out |
 | `worldsvault_out` | generated | output | `docs/worldsvault/**` | worldsvault_out |
 | `records_out` | generated | output | `docs/records/**` | records_out |
+| `concordance_out` | generated | output | `docs/concordance/**` | concordance_out |
 | `entities_out` | generated | output | `docs/entities/**` | entities_out |
 | `museum_out` | generated | output | `docs/objects/**` | museum_out |
 | `offline_out` | generated | output | `docs/manifest.webmanifest`<br>`docs/service-worker.js`<br>`docs/offline-client.js`<br>`docs/offline.html`<br>`docs/offline.css`<br>`docs/offline-icon.svg` | offline_out |
@@ -83,6 +85,7 @@ flowchart LR
     chronology_gen["chronology_gen\nauthoritative / generator"]
     worldsvault_gen["worldsvault_gen\nauthoritative / generator"]
     records_gen["records_gen\nauthoritative / generator"]
+    concordance_gen["concordance_gen\nauthoritative / generator"]
     entities_gen["entities_gen\nauthoritative / generator"]
     museum_gen["museum_gen\nauthoritative / generator"]
     offline_gen["offline_gen\nauthoritative / generator"]
@@ -102,6 +105,7 @@ flowchart LR
     chronology_out["chronology_out\ngenerated / output"]
     worldsvault_out["worldsvault_out\ngenerated / output"]
     records_out["records_out\ngenerated / output"]
+    concordance_out["concordance_out\ngenerated / output"]
     entities_out["entities_out\ngenerated / output"]
     museum_out["museum_out\ngenerated / output"]
     offline_out["offline_out\ngenerated / output"]
@@ -217,6 +221,12 @@ flowchart LR
     records_gen -->|input_to| entities_gen
     records_out -->|input_to| offline_gen
     records_out -->|validates| boundary
+    content -->|input_to| concordance_gen
+    schemas -->|input_to| concordance_gen
+    subsystems -->|input_to| concordance_gen
+    relationships_gen -->|input_to| concordance_gen
+    concordance_gen -->|generates| concordance_out
+    concordance_out -->|validates| boundary
     schemas -->|input_to| palimpsest_gen
     subsystems -->|input_to| palimpsest_gen
     palimpsest_gen -->|generates| palimpsest_out
@@ -225,13 +235,13 @@ flowchart LR
 
 ## Stale-risk summary
 
-- **content** -> agents_out, canon_out, discovery_out, entities_out, machine_out, offline_out, records_out, relationships_out, root_out, tours_out
-- **canon** -> agents_out, canon_out, entities_out, machine_out, offline_out, records_out, relationships_out, root_out
-- **media** -> agents_out, discovery_out, entities_out, machine_out, museum_out, offline_out, records_out, relationships_out, root_out, tours_out
-- **schemas** -> agents_out, canon_out, chronology_out, discovery_out, entities_out, films_out, machine_out, museum_out, offline_out, palimpsest_out, records_out, tours_out, worldsvault_out
-- **subsystems** -> agents_out, canon_out, chronology_out, discovery_out, entities_out, films_out, machine_out, museum_out, offline_out, palimpsest_out, records_out, relationships_out, root_out, tours_out, worldsvault_out
+- **content** -> agents_out, canon_out, concordance_out, discovery_out, entities_out, machine_out, offline_out, records_out, relationships_out, root_out, tours_out
+- **canon** -> agents_out, canon_out, concordance_out, entities_out, machine_out, offline_out, records_out, relationships_out, root_out
+- **media** -> agents_out, concordance_out, discovery_out, entities_out, machine_out, museum_out, offline_out, records_out, relationships_out, root_out, tours_out
+- **schemas** -> agents_out, canon_out, chronology_out, concordance_out, discovery_out, entities_out, films_out, machine_out, museum_out, offline_out, palimpsest_out, records_out, tours_out, worldsvault_out
+- **subsystems** -> agents_out, canon_out, chronology_out, concordance_out, discovery_out, entities_out, films_out, machine_out, museum_out, offline_out, palimpsest_out, records_out, relationships_out, root_out, tours_out, worldsvault_out
 - **topology** -> graph_out
-- **media_originals** -> agents_out, discovery_out, entities_out, machine_out, media_out, museum_out, offline_out, records_out, relationships_out, root_out, tours_out
+- **media_originals** -> agents_out, concordance_out, discovery_out, entities_out, machine_out, media_out, museum_out, offline_out, records_out, relationships_out, root_out, tours_out
 
 ## Integrity rules
 

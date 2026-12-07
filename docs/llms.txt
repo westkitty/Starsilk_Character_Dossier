@@ -58,3 +58,7 @@ WorldsVault topology JSON: https://westkitty.github.io/Starsilk_Character_Dossie
 Cross-surface record explorer: https://westkitty.github.io/Starsilk_Character_Dossier/records/
 Cross-surface record index JSON: https://westkitty.github.io/Starsilk_Character_Dossier/records/records.json
 - Record explorer references remain evidence-classified derivatives; they never create stronger relationship, chronology, canon, media, world, or film claims.
+Living Concordance: https://westkitty.github.io/Starsilk_Character_Dossier/concordance/
+Concordance JSON index: https://westkitty.github.io/Starsilk_Character_Dossier/concordance/concordance.json
+Concordance passages JSON: https://westkitty.github.io/Starsilk_Character_Dossier/concordance/passages.json
+- Concordance passages are fingerprinted mechanical projections of authored HTML. Headwords are authored label forms, not identities; co-occurrence is never a relationship; contradictions are shown, not resolved.
