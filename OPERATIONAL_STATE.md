@@ -2,7 +2,7 @@
 
 project_id: starsilk-character-dossier
 project_name: Starsilk Compendium
-revision: 56
+revision: 57
 freshness_policy: src/system/operational-state-policy.json
 
 ## Current baseline
@@ -774,7 +774,7 @@ GitHub Actions run `32634313313` verified the Archive-mode implementation handof
 - The feature has no global graph, morality score, unsourced canonical summary, backend, telemetry, repository-write path, automatic persistence, or canon-promotion action. Wound behavior/style are generated as separate root assets so the large implementation does not inflate the existing offline precache shell; the root only adds the small same-origin script reference and gracefully remains usable if that optional asset is unavailable offline.
 - Focused Wound Graph and existing Revision Chamber browser journeys, deterministic build/check, public-boundary validation, and full protected PR CI remain the completion gates before merge; live Pages proof remains required after merge. This is post-program capability work, not Phase 13.
 
-## Cross-Surface Record Explorer — IMPLEMENTED / LOCAL VERIFIED
+## Cross-Surface Record Explorer — MERGED / PUBLISHED / LIVE VERIFIED
 
 - Branch: `feature/cross-surface-record-explorer`, created from current `origin/main` base `7f8d910` after proving `feature/administration-film-vault` is already an ancestor of `origin/main`; the old Film Vault branch was preserved untouched.
 - `src/records/AUTHORITY.md` defines a derivative-only evidence join keyed exclusively by the 127 existing stable top-level record IDs. It creates no second canon, relationship, chronology, media, WorldsVault, Film Vault, or tour authority.
@@ -784,7 +784,7 @@ GitHub Actions run `32634313313` verified the Archive-mode implementation handof
 - Machine orientation, sitemap, versioned schema publication, unified museum navigation, derivation topology, public-boundary scope, README orientation, entity integration, offline publication, and regression coverage are part of the same change set.
 - At task start, strict validation exposed 47 local PNGs in `media/source/` that were absent from the committed manifest. During the validation workflow the local source directory later became absent. The authoritative 213-file manifest-backed canonical set was reconstructed from historical commit `97ae39c745933a024791ed75924f2a5d1d7844a5` using the repository's documented recovery method and then passed `tools/media_source_archive.py verify --json` at 213/213. The 47 pre-existing nonmanifest PNGs were outside repository/manifest authority and remain unrecovered after bounded exact-copy searches by filename and SHA-256 prefix across ordinary Mac user folders, Google Drive filename search, and recent ChatGPT Library image history. This unresolved local-work recovery issue is recorded separately from explorer correctness and is not disguised as a successful preservation result.
 - Local verification is complete for the tracked feature: final focused explorer/machine/derivation/entity coverage passes 34/34; the offline museum suite passes 4/4 in serial Chromium; representative Chromium, Firefox, and WebKit matrices each pass 15/15. Firefox's first long-run unified-shell failure was isolated as transient: the exact journey passed 1/1 alone and the subsequent clean full Firefox rerun passed 15/15, so no unrelated navigation repair was made.
-- No canon prose, stable ID, semantic relationship authority, authored chronology, canonical media binary, frontend framework, backend, account, analytics, remote search service, or Phase 13 is introduced. Protected PR CI, merge, Pages deployment, and live-edge proof remain separate unverified states until independently observed.
+- No canon prose, stable ID, semantic relationship authority, authored chronology, canonical media binary, frontend framework, backend, account, analytics, remote search service, or Phase 13 is introduced. The explorer was subsequently included in PR #75's merged Deep Systems integration; see Revision 57 for independently rechecked CI, deployment and current live byte parity. The nonmanifest local PNG recovery issue remains unresolved.
 
 ## Known limitations
 
@@ -814,15 +814,8 @@ GitHub Actions run `32634313313` verified the Archive-mode implementation handof
 
 ## Pending
 
-- Shard-God Tiger approved-reference propagation: branch feature/tiger-approved-visual-reference-20261119 based on 8a3403be32736c3d0cd628cd1413583256c1187c. Authored dossier text now records exactly nine feet (2.74 m), original compact angular wedge-shaped head/short projecting muzzle, solid cyan pupil-free eyes, and one tail. Four previously published studies remain provisional and are explicitly not primary references. Three machine-enforced section locks and focused regression tests were added; authoritative generators refreshed affected docs output. Source/build parity, strict canon validation (19 locks, zero violations), public-boundary validation (597 files), git diff --check, and 25 focused non-browser tests passed locally. One local browser test was deselected because the MacBook Playwright cache lacks Chromium. Initial protected CI #407 returned 321 passed / 1 skipped / 2 failed in Chromium, both from the same 2 MB offline precache budget (2,004,893 bytes versus <2,000,000); Firefox passed, WebKit status was still pending at diagnosis. Baseline was 1,998,800 bytes; Tiger's added public source expanded two cached derivatives by 6,093 bytes. A narrowly scoped generator serialization change keeps the full Canon Inspector JSON data precached but removes decorative JSON whitespace; review the subsequent build, tests, and protected CI before claiming PR readiness. No additional browser binaries, media, private art, or deployment were introduced. The approved original artwork and its private registry/approval metadata remain outside this public repository.
-
-- Impeccable UI/UX Gauntlet QW-01..SU-02 is implemented on feature/impeccable-ux-gauntlet-20261114 from protected main 5b147c4e9d4b1c23de7502a7d98cd16f02120781. Work is limited to touch targets, focus indicators/contrast, 375px dossier stacking, mobile navigation keyboard closure, Record Explorer empty/failure/retry feedback, native focused Witness/Revision dialogs, and disclosure of eight secondary archive routes. The pre-existing objects navigation journey now opens the secondary archive disclosure first. Source and generated publication must be committed together; stable IDs, canon data, offline media, and publication rules are unchanged. Local build and targeted Playwright checks passed, but protected CI/PR acceptance, merge, Pages deployment, and live-edge parity remain separate pending proof.
-
-
-
-- Palimpsest tactile systems upgrade is implemented on branch `feature/palimpsest-tactile-systems` from audited main `76ff3ff1fd14812dff9e3793a1709ba43bbec5b7`: spring-based 2D Starsilk extraction, staged collapse, continuous Blood Ring material exposure, separated visitor/history Nacreous states, normalized node-driven Siege Wall input and language drift, Long Silence atmosphere, staged hail, evidence-state final claim, Starbinding cascade, richer native Web Audio feedback, lifecycle cleanup, and focused regression tests. Current evidence state: **PR-verified / publication-pending**. Protected PR #81 CI run `36384225486` / run number `395` passed at branch head `7b8b77f956b26a6d547055e1eb9c5b9df79597f7`: deterministic build parity, strict/public-boundary validation, Chromium full suite (`301 passed, 1 skipped`), Firefox representative journeys, and WebKit representative journeys all passed. Merge, Pages publication, and live-edge proof remain pending.
-
-- Cross-Surface Record Explorer is implemented on `feature/cross-surface-record-explorer`; protected PR CI, merge, Pages deployment, and live-edge proof remain pending until proven. Local canonical media authority is restored and verified at 213/213, while the 47 pre-existing nonmanifest local PNGs described above remain an unresolved recovery issue. Museum + AI remains complete at Phase 12 of 12; this is ordinary post-program maintenance, not Phase 13.
+- Local-work recovery remains unresolved: 47 pre-existing nonmanifest PNGs described in the Cross-Surface Record Explorer record remain unrecovered. The previously verified 213/213 manifest-backed canonical originals are a separate recovery result. This closure does not inspect or mutate local media or the external backup.
+- No outstanding numbered Museum + AI phase (12/12 complete). No implementation or publication work remains pending for the four reconciled post-program features below as of the verified main snapshot. Future maintenance requires its own bounded task.
 
 ## Revision log
 
@@ -965,3 +958,36 @@ GitHub Actions run `32634313313` verified the Archive-mode implementation handof
 - Revision 55: staged the bounded approved Tiger visual-reference correction from main 8a3403be on a dedicated temporary worktree/feature branch. Refined only Tiger's authored visual description and private-primary/provisional-study hierarchy, added three section-scoped machine canon locks plus new focused regression coverage, and regenerated dependent static publications. Local full deterministic build and check, 19/19 canon locks, 597-file public-boundary check, and 25 focused non-browser tests passed; browser CI, PR review, merge and live publication are not claimed. Preserved all 213 existing published media and did not expose the approved original's private file, locator, digest, or ledger metadata.
 
 - Revision 56: addressed first-run PR #86 CI #407 Chromium failure at the actual source: existing 2,000,000-byte offline precache ceiling was exceeded by 4,893 bytes after Tiger's three machine locks and public text propagated to index.html/canon-locks.json. Compact, sorted UTF-8 JSON serialization only for the generated Canon Inspector register removes whitespace without changing lock structure, semantics, cache membership, or the fixed budget. Added a focused equality/precache-budget regression assertion. Previous evidence 321 passed, 1 skipped, 2 failed; repaired CI remains unverified until a new protected run completes. Other work and merge/deployment remain out of scope.
+
+## Post-program state reconciliation — VERIFIED MAIN / LIVE
+
+Audit date: 2026-12-16. Verified repository `westkitty/Starsilk_Character_Dossier`, default branch `main`, exact observed commit `a3f6a32dd86da46054d6dbd6334a6408e7398e84`. All twelve numbered Museum + AI phases remain complete. The following evidence resolves stale pending items without changing product requirements or canon.
+
+| Work | Merged PR | Final PR head | Successful PR CI | Merge on main | Successful main CI | Successful Pages publish |
+|---|---|---|---|---|---|---|
+| Cross-Surface Record Explorer, integrated with Deep Systems | #75 | `0e472cdda1d2b98b9bfd8090957d8db8c98ff388` | 36186442540 | `73f7775fe3d03b16d9dfa8430cfd67acea03b46a` | 36186776729 | 36186776707 |
+| Palimpsest tactile systems | #81 | `6d2682b7fa8d77e1642ec9e5ea2b3508a67b0b00` | 36384548860 | `21625d363d0ef02f7dce5d5d5bb8864a215ab255` | 36384888721 | 36384888667 |
+| Impeccable UX Gauntlet | #85 | `7463de9742b1dd557b2da554350bf90958752fff` | 43663738870 | `8a3403be32736c3d0cd628cd1413583256c1187c` | 43664049753 | 43664049752 |
+| Tiger approved-reference propagation | #86 | `43c6c1e0e9d28e397d61a0502e066d55e98f9737` | 44661902057 | `a3f6a32dd86da46054d6dbd6334a6408e7398e84` | 44666804414 | 44666804394 |
+
+- GitHub PR records independently confirm all four merges; the final PR and main CI evidence was checked against the corresponding commits. Main Chromium results observed in job logs: #81 301 passed/1 skipped; #85 318 passed/1 skipped; #86 324 passed/1 skipped. Firefox and WebKit representative jobs passed. The #86 exact-main strict gate reports 19 locks, zero violations and the 597-file public-boundary pass. No local browser installation or repeat of those runner tests was undertaken.
+- Pages logs independently show legacy source builds reaching `status=built` on the exact PR #81, #85 and #86 merge commits, on attempts 14, 7 and 8 respectively. The current live edge was checked independently against raw GitHub bytes pinned to `a3f6a32dd86da46054d6dbd6334a6408e7398e84` rather than assuming a historical deployment is still current.
+- On 2026-12-16, cache-busted HTTPS response bodies for all twelve listed text/code artifacts matched their pinned committed counterparts byte-for-byte (SHA-256):
+
+| Public path (relative to project root) | SHA-256 |
+|---|---|
+| index.html | 7b5a8031a38f1f2fc7a1c9ab25f3e235ebaf2215b086b08cd5a3529d3fc35561 |
+| entities/shard-god/index.html | a7d2e74323a576497ac426491f6fa7ed4409609323610481b0c45baec3708ace |
+| canon/canon-locks.json | 81b6859de9a5c78b1c3f9057f7eadb9f42b655ccd6171a304f85438dec001630 |
+| canon/index.html | 296320a586882f89d53196fc01e2ea3d29306edb46b674bcbafe40d06c5168fb |
+| palimpsest/index.html | a92a66f06a9efdb50dc01a51ce4a679b9ae2389fdf103016f784a06f4a8bc28e |
+| palimpsest/palimpsest.js | 367512028a8b839cc2de619ae99054ec949d31bb6f10128900edfd862636d0cc |
+| palimpsest/palimpsest.css | f34375e12890cfcb924d8ea67e0b4c03cc8f2a0b3d01a6b774ad748371043275 |
+| records/index.html | a2bfa6a588dfb3cdc1659dd30590200f574809ce01d0c6b3a6d27c2979a4628c |
+| records/records.js | 62ed99a914f87b8e6f00d8b2bde6e732feb071e45744e5d40cee8c102d6d41e9 |
+| records/records.json | 86eb2db7068fa6ba0fc39e89db8797458b9043150aea95057d21eb14e199a01d |
+| records/deep-systems.json | e9ad115e5165986a02827f4baa722b6b2b6b479589e1fd7650a599b52938576a |
+| service-worker.js | 242d254cacd4d064ced62349cccff6241a007b17e4238146cc8da5b29a46794c |
+
+- Scope of live proof: current exact bytes on the twelve selected public surfaces; not a new exhaustive crawl or independent browser journey. Existing protected CI remains the browser proof. This documentation-only reconciliation changes no generated output, authored canon, private-reference approval, source media, test threshold, code, dependency, build configuration, or Pages configuration.
+- Revision 57: reconciled stale pending states from revisions 44, 48–50, 53–56 using independently fetched GitHub merge/CI/Pages evidence and current live parity. The 47 nonmanifest local PNGs remain an explicitly unresolved recovery limitation. No Phase 13 was created.
