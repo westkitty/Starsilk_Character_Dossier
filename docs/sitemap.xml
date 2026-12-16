@@ -53,6 +53,12 @@
   <url><loc>https://westkitty.github.io/Starsilk_Character_Dossier/records/records.json</loc></url>
   <url><loc>https://westkitty.github.io/Starsilk_Character_Dossier/records/schema.json</loc></url>
   <url><loc>https://westkitty.github.io/Starsilk_Character_Dossier/records/AUTHORITY.md</loc></url>
+  <url><loc>https://westkitty.github.io/Starsilk_Character_Dossier/concordance/</loc></url>
+  <url><loc>https://westkitty.github.io/Starsilk_Character_Dossier/concordance/concordance.json</loc></url>
+  <url><loc>https://westkitty.github.io/Starsilk_Character_Dossier/concordance/passages.json</loc></url>
+  <url><loc>https://westkitty.github.io/Starsilk_Character_Dossier/concordance/concordance.md</loc></url>
+  <url><loc>https://westkitty.github.io/Starsilk_Character_Dossier/concordance/schema.json</loc></url>
+  <url><loc>https://westkitty.github.io/Starsilk_Character_Dossier/concordance/AUTHORITY.md</loc></url>
   <url><loc>https://westkitty.github.io/Starsilk_Character_Dossier/agents/AGENT_GUIDE.md</loc></url>
   <url><loc>https://westkitty.github.io/Starsilk_Character_Dossier/agents/evaluation.json</loc></url>
   <url><loc>https://westkitty.github.io/Starsilk_Character_Dossier/agents/evaluation.md</loc></url>
@@ -75,6 +81,7 @@
   <url><loc>https://westkitty.github.io/Starsilk_Character_Dossier/machine/schema/v1/cross-surface-record-index.schema.json</loc></url>
   <url><loc>https://westkitty.github.io/Starsilk_Character_Dossier/machine/schema/v1/deep-systems.schema.json</loc></url>
   <url><loc>https://westkitty.github.io/Starsilk_Character_Dossier/machine/schema/v1/agent-evaluation.schema.json</loc></url>
+  <url><loc>https://westkitty.github.io/Starsilk_Character_Dossier/machine/schema/v1/concordance-index.schema.json</loc></url>
   <url><loc>https://westkitty.github.io/Starsilk_Character_Dossier/entities/</loc></url>
   <url><loc>https://westkitty.github.io/Starsilk_Character_Dossier/entities/cover/</loc></url>
   <url><loc>https://westkitty.github.io/Starsilk_Character_Dossier/machine/entities/cover.json</loc></url>

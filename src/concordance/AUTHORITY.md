@@ -59,5 +59,5 @@ Collections, notes, and comparison selections are stored only in the visitor's b
 
 - `docs/concordance/` is generator-owned output; hand edits are not authority changes.
 - The concordance must pass deterministic `--check` parity and `tools/check_public_boundary.py`.
-- It is not in the offline precache; the existing 2,000,000-byte precache budget is unchanged.
+- The machine index, sitemap, and llms.txt declare the Concordance; discovery does not imply that its larger research corpus is cached. It is not in the offline precache; the existing 2,000,000-byte precache budget is unchanged.
 - It does not change authored prose, section IDs, anchors, canon locks, media provenance, or the observed-xref graph.

@@ -28,6 +28,7 @@ SCHEMAS = {
     "agent-evaluation.schema.json",
     "administration-film-vault.schema.json",
     "palimpsest-experience.schema.json",
+    "concordance-index.schema.json",
 }
 CORE_MACHINE_FILES = {
     "machine/index.json",
@@ -224,6 +225,12 @@ def test_project_index_orients_to_human_permalinks_and_machine_surfaces():
         "records/records.json",
         "records/schema.json",
         "records/AUTHORITY.md",
+        "concordance/",
+        "concordance/concordance.json",
+        "concordance/passages.json",
+        "concordance/concordance.md",
+        "concordance/schema.json",
+        "concordance/AUTHORITY.md",
         "films/",
         "films/films.json",
         "films/schema.json",
@@ -348,3 +355,22 @@ def test_public_machine_boundary_guard_passes_real_outputs():
     )
     assert proc.returncode == 0, proc.stdout + proc.stderr
     assert "Public-boundary check OK" in proc.stdout
+
+
+def test_concordance_discovery_schema_and_compact_offline_index():
+    index = read_json("machine/index.json")
+    schema = read_json("machine/schema/v1/machine-publication-index.schema.json")
+    endpoints = schema["properties"]["endpoints"]
+    assert set(index["endpoints"]) == set(endpoints["properties"]) == set(endpoints["required"])
+    for key, path in {"concordance": "concordance/", "concordance_index": "concordance/concordance.json", "concordance_passages": "concordance/passages.json"}.items():
+        assert index["endpoints"][key] == SITE_BASE + path
+        assert SITE_BASE + path in index["public_urls"]
+    for path in ("concordance/index.html", "concordance/concordance.json", "concordance/passages.json", "concordance/concordance.md", "concordance/schema.json", "concordance/AUTHORITY.md"):
+        assert (DOCS / path).is_file()
+    assert index["schemas"]["concordance-index"] == SITE_BASE + "machine/schema/v1/concordance-index.schema.json"
+    serialized = (DOCS / "machine/index.json").read_text(encoding="utf-8")
+    assert serialized == json.dumps(index, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n"
+    config = json.loads((ROOT / "src/offline/config.json").read_text(encoding="utf-8"))
+    assert "machine/index.json" in config["precache"]
+    assert not any(path.startswith("concordance/") for path in config["precache"])
+    assert sum((DOCS / path).stat().st_size for path in config["precache"]) < 2_000_000
