@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Living Concordance · Starsilk Compendium</title>
+<meta name="description" content="Passage-anchored Starsilk concordance: exact quotation lookup, cross-record headword entries, evidence-classed relationships, reading paths, and exportable reading collections derived only from authored sources.">
+<link rel="canonical" href="{{ canonical_url }}"><link rel="alternate" type="application/json" href="concordance.json"><link rel="alternate" type="text/markdown" href="concordance.md"><link rel="stylesheet" href="concordance.css">
+</head>
+<body class="concordance-shell" data-site-base="{{ site_base }}">
+<a class="skip-link" href="#view">Skip to concordance</a>
+{% set nav_root = '../' %}{% set nav_current = 'concordance' %}{% include "_museum_nav.html.j2" %}
+{% set global_root = nav_root %}{% include "_global_tools.html.j2" %}
+<main id="main" class="cc-main">
+<header class="cc-hero">
+<div class="cc-kicker">Living Concordance · passage-anchored research</div>
+<h1>Every word, back to its page.</h1>
+<p>A reading instrument built only from what the Compendium already says. Each passage carries its record, heading and fingerprint. Headwords are authored labels, occurrences are exact matches, and relationships appear only where a source authored them. Co-occurrence is shown as reading evidence, never as a bond.</p>
+<dl class="cc-stats" aria-label="Concordance scope">
+<div><dt>Records</dt><dd>{{ counts.documents }}</dd></div>
+<div><dt>Passages</dt><dd>{{ counts.passages }}</dd></div>
+<div><dt>Headwords</dt><dd>{{ counts.headwords }}</dd></div>
+<div><dt>Occurrences</dt><dd>{{ counts.occurrences }}</dd></div>
+<div><dt>Evidence edges</dt><dd>{{ counts.edges }}</dd></div>
+<div><dt>Reading paths</dt><dd>{{ counts.paths }}</dd></div>
+</dl>
+</header>
+
+<nav class="cc-tabs" aria-label="Concordance views">
+<a href="#/search" data-tab="search">Search</a>
+<a href="#/quote" data-tab="quote">Exact quotation</a>
+<a href="#/headwords" data-tab="headwords">Headwords</a>
+<a href="#/paths" data-tab="paths">Reading paths</a>
+<a href="#/atlas" data-tab="atlas">Relationship explorer</a>
+<a href="#/uncertain" data-tab="uncertain">Uncertain &amp; disputed</a>
+<a href="#/collection" data-tab="collection">Collection <span id="ccCollectionCount" class="cc-pill">0</span></a>
+</nav>
+
+<p id="ccStatus" class="cc-status" role="status" aria-live="polite">Static headword index shown. Interactive concordance loads with JavaScript.</p>
+
+<section id="view" class="cc-view" tabindex="-1" aria-label="Concordance view"></section>
+
+<section id="ccStaticIndex" class="cc-static-index" aria-labelledby="ccIndexHeading">
+<h2 id="ccIndexHeading">Headword index</h2>
+<p class="cc-note">Headwords are authored label forms grouped by the index kind their source assigns. A headword with more than one source lists each one; the concordance never merges them into a single identity.</p>
+{% for kind in kind_order %}{% if grouped[kind] %}
+<section class="cc-kind-group" data-kind="{{ kind }}" aria-labelledby="ccKind-{{ kind }}">
+<h3 id="ccKind-{{ kind }}"><span class="cc-kind-dot" data-kind="{{ kind }}" aria-hidden="true"></span>{{ kind|capitalize }} <span class="cc-count">{{ grouped[kind]|length }}</span></h3>
+<ul class="cc-headword-list">
+{% for h in grouped[kind] %}<li data-headword="{{ h.headword_id }}"><a href="#/headword/{{ h.headword_id }}">{{ h.label }}</a> <span class="cc-count" title="Exact occurrences">{{ h.occurrence_count }}</span>{% if h.classification_status == 'divergent-classification' %} <span class="cc-flag cc-flag-uncertain">divergent sources</span>{% elif h.classification_status == 'concordant-sources' %} <span class="cc-flag">{{ h.bearers|length }} sources</span>{% endif %}</li>
+{% endfor %}</ul>
+</section>
+{% endif %}{% endfor %}
+{% if contradictions %}<section class="cc-kind-group" aria-labelledby="ccStaticTension"><h3 id="ccStaticTension">Authored tensions (unresolved)</h3><ul>{% for c in contradictions %}<li>{{ c.label }} — <span class="cc-flag cc-flag-uncertain">{{ c.status }}</span></li>{% endfor %}</ul></section>{% endif %}
+</section>
+
+<div id="ccCompareTray" class="cc-compare-tray" hidden><span id="ccCompareLabel">0 passages selected for comparison</span><a id="ccCompareOpen" href="#/compare">Compare side by side</a><button type="button" id="ccCompareClear">Clear</button></div>
+
+<footer class="cc-footer"><p>Authority: generated derivative of <code>src/content/sections/</code>, <code>src/chronology/events.json</code>, <code>src/worldsvault/topology.json</code>, <code>src/records/deep-systems.json</code> and the observed cross-reference graph, configured by <code>src/concordance/index-policy.json</code>. <a href="AUTHORITY.md">Authority boundary</a> · <a href="concordance.json">concordance.json</a> · <a href="passages.json">passages.json</a> · <a href="concordance.md">concordance.md</a> · <a href="schema.json">schema</a></p></footer>
+</main>
+<script src="concordance.js" defer></script>
+</body>
+</html>

@@ -19,6 +19,7 @@
       "docs/chronology",
       "docs/worldsvault",
       "docs/records",
+      "docs/concordance",
       "docs/entities",
       "docs/objects",
       "docs/manifest.webmanifest",
@@ -99,7 +100,8 @@
         "src/offline/**",
         "src/agents/**",
         "src/records/**",
-        "src/palimpsest/**"
+        "src/palimpsest/**",
+        "src/concordance/**"
       ],
       "scope": "subsystems"
     },
@@ -237,6 +239,16 @@
         "build/record_explorer.py"
       ],
       "scope": "records_gen"
+    },
+    {
+      "id": "concordance_gen",
+      "label": "concordance_gen",
+      "role": "authoritative",
+      "node_type": "generator",
+      "paths": [
+        "build/concordance_publication.py"
+      ],
+      "scope": "concordance_gen"
     },
     {
       "id": "entities_gen",
@@ -465,6 +477,19 @@
       "scope": "records_out",
       "roots": [
         "docs/records"
+      ]
+    },
+    {
+      "id": "concordance_out",
+      "label": "concordance_out",
+      "role": "generated",
+      "node_type": "output",
+      "paths": [
+        "docs/concordance/**"
+      ],
+      "scope": "concordance_out",
+      "roots": [
+        "docs/concordance"
       ]
     },
     {
@@ -1570,6 +1595,63 @@
     {
       "id": "boundary_records_out",
       "from": "records_out",
+      "to": "boundary",
+      "kind": "validates",
+      "evidence": [
+        "tools/check_public_boundary.py",
+        "tools/build.sh"
+      ]
+    },
+    {
+      "id": "content_concordance_gen",
+      "from": "content",
+      "to": "concordance_gen",
+      "kind": "input_to",
+      "evidence": [
+        "build/concordance_publication.py"
+      ]
+    },
+    {
+      "id": "schemas_concordance_gen",
+      "from": "schemas",
+      "to": "concordance_gen",
+      "kind": "input_to",
+      "evidence": [
+        "build/concordance_publication.py"
+      ]
+    },
+    {
+      "id": "subsystems_concordance_gen",
+      "from": "subsystems",
+      "to": "concordance_gen",
+      "kind": "input_to",
+      "evidence": [
+        "build/concordance_publication.py"
+      ]
+    },
+    {
+      "id": "relationships_gen_concordance_gen",
+      "from": "relationships_gen",
+      "to": "concordance_gen",
+      "kind": "input_to",
+      "evidence": [
+        "build/concordance_publication.py",
+        "build/relationship_publication.py"
+      ]
+    },
+    {
+      "id": "concordance_gen_output",
+      "from": "concordance_gen",
+      "to": "concordance_out",
+      "kind": "generates",
+      "evidence": [
+        "build/concordance_publication.py",
+        "tools/build.sh"
+      ]
+    },
+    {
+      "id": "boundary_concordance_out",
+      "from": "concordance_out",
       "to": "boundary",
       "kind": "validates",
       "evidence": [

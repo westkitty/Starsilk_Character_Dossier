@@ -62,7 +62,16 @@
         "worldsvault_topology",
         "agent_guide",
         "agent_evaluation",
-        "agent_integration"
+        "agent_integration",
+        "film_vault",
+        "film_vault_index",
+        "palimpsest",
+        "palimpsest_experience",
+        "record_explorer",
+        "cross_surface_record_index",
+        "concordance",
+        "concordance_index",
+        "concordance_passages"
       ],
       "properties": {
         "entity_index": {
@@ -150,6 +159,42 @@
           "format": "uri"
         },
         "agent_integration": {
+          "type": "string",
+          "format": "uri"
+        },
+        "film_vault": {
+          "type": "string",
+          "format": "uri"
+        },
+        "film_vault_index": {
+          "type": "string",
+          "format": "uri"
+        },
+        "palimpsest": {
+          "type": "string",
+          "format": "uri"
+        },
+        "palimpsest_experience": {
+          "type": "string",
+          "format": "uri"
+        },
+        "record_explorer": {
+          "type": "string",
+          "format": "uri"
+        },
+        "cross_surface_record_index": {
+          "type": "string",
+          "format": "uri"
+        },
+        "concordance": {
+          "type": "string",
+          "format": "uri"
+        },
+        "concordance_index": {
+          "type": "string",
+          "format": "uri"
+        },
+        "concordance_passages": {
           "type": "string",
           "format": "uri"
         }

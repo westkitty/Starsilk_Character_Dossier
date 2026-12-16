@@ -61,6 +61,7 @@ SCHEMA_FILES = (
     "cross-surface-record-index.schema.json",
     "deep-systems.schema.json",
     "agent-evaluation.schema.json",
+    "concordance-index.schema.json",
 )
 
 
@@ -398,6 +399,12 @@ def public_urls(records: list[dict]) -> list[str]:
         "records/records.json",
         "records/schema.json",
         "records/AUTHORITY.md",
+        "concordance/",
+        "concordance/concordance.json",
+        "concordance/passages.json",
+        "concordance/concordance.md",
+        "concordance/schema.json",
+        "concordance/AUTHORITY.md",
         "agents/AGENT_GUIDE.md",
         "agents/evaluation.json",
         "agents/evaluation.md",
@@ -448,6 +455,9 @@ def build_project_index(records: list[dict], relationship_count: int) -> dict:
             "worldsvault_topology": canonical("worldsvault/worldsvault.json"),
             "record_explorer": canonical("records/"),
             "cross_surface_record_index": canonical("records/records.json"),
+            "concordance": canonical("concordance/"),
+            "concordance_index": canonical("concordance/concordance.json"),
+            "concordance_passages": canonical("concordance/passages.json"),
             "agent_guide": canonical("agents/AGENT_GUIDE.md"),
             "agent_evaluation": canonical("agents/evaluation.json"),
             "agent_integration": canonical("agents/integration.json"),
@@ -474,13 +484,15 @@ def build_project_index(records: list[dict], relationship_count: int) -> dict:
             "src/chronology/events.json",
             "src/worldsvault/topology.json",
             "src/records/AUTHORITY.md",
+            "src/concordance/index-policy.json",
+            "src/concordance/AUTHORITY.md",
             "docs/asset-manifest.json",
         ],
         "unknowns": [
             "Chronology event publication IDs are source-backed Phase 9 derivatives; absolute dates and unsupported relationships remain unknown.",
             "WorldsVault topology publication IDs are deterministic source-label derivatives; they are not authored permanent identities.",
             "WorldsVault coordinates, distances, directions, route geometry, and complete spatial extent remain unauthored.",
-            "Semantic relations beyond observed xref mentions remain unauthored.",
+            "Observed xrefs establish mentions only; stronger semantics require a separately authored relationship or causal record.",
         ],
     }
 
@@ -540,14 +552,16 @@ def render_outputs() -> dict[str, str]:
     }
 
     outputs = {
-        "machine/index.json": json_text(index),
+        # A compact serialization preserves every value and releases offline-cache
+        # headroom for new declared URLs without changing cache membership or budget.
+        "machine/index.json": json.dumps(index, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n",
         "machine/entities.json": json_text(entity_index),
         "machine/relationships.json": json_text(relationships),
         "machine/project.jsonld": json_text(build_jsonld(records)),
         "machine/compendium.md": build_compendium_markdown(sections, records),
         "machine/entities.md": build_entities_markdown(records),
         "machine/AUTHORITY.md": (MACHINE_SOURCE_DIR / "AUTHORITY.md").read_text(encoding="utf-8").rstrip() + "\n",
-        "llms.txt": build_llms_text(index).rstrip() + f"\nHuman interactive chronology: {index['endpoints']['chronology']}\nChronology JSON index: {index['endpoints']['chronology_index']}\n- Chronology event IDs are source-backed publication identifiers. Exact authored markers remain in their authored system; null absolute dates, unknown canon status, and unknown spoiler level must not be filled by filters or inference.\nHuman WorldsVault cosmic topology explorer: {index['endpoints']['worldsvault']}\nWorldsVault topology JSON: {index['endpoints']['worldsvault_topology']}\n- WorldsVault publication IDs are deterministic source-label derivatives, not authored permanent identities. Topology layout is non-canonical rendering order only; coordinates, distances, directions, route geometry, and unsupported semantic relations remain unknown.\nCross-surface record explorer: {index['endpoints']['record_explorer']}\nCross-surface record index JSON: {index['endpoints']['cross_surface_record_index']}\n- Record explorer references remain evidence-classified derivatives; they never create stronger relationship, chronology, canon, media, world, or film claims.\n",
+        "llms.txt": build_llms_text(index).rstrip() + f"\nHuman interactive chronology: {index['endpoints']['chronology']}\nChronology JSON index: {index['endpoints']['chronology_index']}\n- Chronology event IDs are source-backed publication identifiers. Exact authored markers remain in their authored system; null absolute dates, unknown canon status, and unknown spoiler level must not be filled by filters or inference.\nHuman WorldsVault cosmic topology explorer: {index['endpoints']['worldsvault']}\nWorldsVault topology JSON: {index['endpoints']['worldsvault_topology']}\n- WorldsVault publication IDs are deterministic source-label derivatives, not authored permanent identities. Topology layout is non-canonical rendering order only; coordinates, distances, directions, route geometry, and unsupported semantic relations remain unknown.\nCross-surface record explorer: {index['endpoints']['record_explorer']}\nCross-surface record index JSON: {index['endpoints']['cross_surface_record_index']}\n- Record explorer references remain evidence-classified derivatives; they never create stronger relationship, chronology, canon, media, world, or film claims.\nLiving Concordance: {index['endpoints']['concordance']}\nConcordance JSON index: {index['endpoints']['concordance_index']}\nConcordance passages JSON: {index['endpoints']['concordance_passages']}\n- Concordance passages are fingerprinted mechanical projections of authored HTML. Headwords are authored label forms, not identities; co-occurrence is never a relationship; contradictions are shown, not resolved.\n",
         "sitemap.xml": build_sitemap(index["public_urls"]),
     }
     for section, record in zip(sections, records):
